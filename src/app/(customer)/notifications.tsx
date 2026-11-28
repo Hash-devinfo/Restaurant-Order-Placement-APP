@@ -56,7 +56,7 @@ function NotificationRow({
   const unread = !item.readAt;
   const stop = isStop(item.orderStatus);
   const done = item.orderStatus === "completed";
-
+  const isBroadcast = item.type === "broadcast";
   return (
     <Pressable
       onPress={onPress}
@@ -76,13 +76,14 @@ function NotificationRow({
               style={{ width: "100%", height: "100%" }}
               contentFit="cover"
             />
+          ) : isBroadcast ? (
+            <Ionicons name="megaphone" size={24} color={colors.brand} />
           ) : (
             <Text className="text-xl font-extrabold text-brand">
               {item.restaurantName?.[0]?.toUpperCase() ?? "•"}
             </Text>
           )}
         </View>
-        
       </View>
 
       <View className="ml-3 flex-1">
@@ -103,11 +104,32 @@ function NotificationRow({
           numberOfLines={3}>
           {item.body}
         </Text>
-        {!!item.orderId && (
+        {isBroadcast ? (
           <View className="mt-2 flex-row items-center">
-            <Text className="text-xs font-bold text-brand">View order</Text>
-            <Ionicons name="chevron-forward" size={13} color={colors.brand} />
+            <View
+              className="flex-row items-center rounded-full px-2 py-0.5"
+              style={{ backgroundColor: colors.brandSoft }}>
+              <Ionicons name="megaphone" size={11} color={colors.brand} />
+              <Text className="ml-1 text-[11px] font-bold text-brand">
+                Announcement
+              </Text>
+            </View>
+            {!!item.restaurantId && (
+              <View className="ml-2 flex-row items-center">
+                <Text className="text-xs font-bold text-brand">
+                  View {item.restaurantName ?? "restaurant"}
+                </Text>
+                <Ionicons name="chevron-forward" size={13} color={colors.brand} />
+              </View>
+            )}
           </View>
+        ) : (
+          !!item.orderId && (
+            <View className="mt-2 flex-row items-center">
+              <Text className="text-xs font-bold text-brand">View order</Text>
+              <Ionicons name="chevron-forward" size={13} color={colors.brand} />
+            </View>
+          )
         )}
       </View>
 
@@ -183,8 +205,12 @@ export default function NotificationsScreen() {
       setUnread((u) => Math.max(0, u - 1));
       markNotificationRead(item._id).catch(() => {});
     }
-    if (item.orderId)
+        if (item.type === "broadcast") {
+      if (item.restaurantId)
+        router.push({ pathname: "/restaurant/[id]", params: { id: item.restaurantId } });
+    } else if (item.orderId) {
       router.push({ pathname: "/order/[id]", params: { id: item.orderId } });
+    }
   };
 
   const readAll = async () => {

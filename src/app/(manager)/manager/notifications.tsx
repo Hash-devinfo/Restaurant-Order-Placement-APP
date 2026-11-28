@@ -46,6 +46,7 @@ function NotificationRow({
   const unread = !item.readAt;
   const cancelled = item.orderStatus === "cancelled";
   const isReview = item.type === "review";
+    const isBroadcast = item.type === "broadcast";
   return (
     <Pressable
       onPress={onPress}
@@ -65,8 +66,14 @@ function NotificationRow({
               : colors.brandSoft,
         }}>
         <Ionicons
-          name={
-            cancelled ? "close-circle" : isReview ? "star" : "notifications"
+                    name={
+            cancelled
+              ? "close-circle"
+              : isReview
+                ? "star"
+                : isBroadcast
+                  ? "megaphone"
+                  : "notifications"
           }
           size={22}
           color={
@@ -93,6 +100,16 @@ function NotificationRow({
           numberOfLines={3}>
           {item.body}
         </Text>
+                {isBroadcast && (
+          <View
+            className="mt-2 flex-row items-center self-start rounded-full px-2 py-0.5"
+            style={{ backgroundColor: colors.brandSoft }}>
+            <Ionicons name="megaphone" size={11} color={colors.brand} />
+            <Text className="ml-1 text-[11px] font-bold text-brand">
+              From admin
+            </Text>
+          </View>
+        )}
         {(isReview || !!item.orderId) && (
           <View className="mt-2 flex-row items-center">
             <Text className="text-xs font-bold text-brand">

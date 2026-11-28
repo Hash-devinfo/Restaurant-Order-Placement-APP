@@ -5,18 +5,34 @@ import { getPushToken } from "../lib/notifications";
 import { savePushToken } from "../services/pushApi";
 import type { User } from "../types/auth";
 
-type PushData = { type?: string; orderId?: string };
-
+type PushData = { type?: string; orderId?: string; restaurantId?: string; broadcastId?: string };
 
 const openFromNotification = (data: PushData, role: User["role"]) => {
-  if (!data.orderId) return;
+  // Admin broadcast → linked restaurant (customers) or the notifications list
+  if (data.type === "broadcast") {
+    if (role === "customer" && data.restaurantId) {
+      router.push({ pathname: "/restaurant/[id]", params: { id: data.restaurantId } });
+    } else if (role === "customer") {
+      router.push("/notifications");
+    } else if (role === "manager") {
+      router.push("/manager/notifications");
+    }
+    return;
+  }
+
   if (data.type === "manager-review" && role === "manager") {
     router.push("/manager/reviews");
-  } else if (data.type === "manager-order" && role === "manager") {
+    return;
+  }
+
+  if (!data.orderId) return;
+
+  if (data.type === "manager-order" && role === "manager") {
+    router.push({ pathname: "/manager/orders/[id]", params: { id: data.orderId } });
+  } else if (data.type === "customer-order" && role === "customer") {
     router.push({ pathname: "/order/[id]", params: { id: data.orderId } });
   }
 };
-
 
 export function usePushNotifications(user: User | null, ready: boolean) {
   const lastResponse = Notifications.useLastNotificationResponse();

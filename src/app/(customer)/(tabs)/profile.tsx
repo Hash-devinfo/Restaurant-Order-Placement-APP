@@ -9,14 +9,14 @@ import {
   type ComponentProps,
   type ReactNode,
 } from "react";
-import { Alert, Pressable, ScrollView, Text, View } from "react-native";
+import { Alert, Pressable, ScrollView, Switch, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { cardShadow, colors } from "../../../constants/theme";
 import { useAuth } from "../../../context/AuthContext";
 import { getErrorMessage } from "../../../lib/api";
 import { openInApp, PRIVACY_URL } from "../../../lib/links";
 import { getCurrentPushToken } from "../../../lib/notifications";
-import { logoutAllDevices } from "../../../services/authApi";
+import { logoutAllDevices, updatePreferences } from "../../../services/authApi";
 import { listMyOrders } from "../../../services/orderApi";
 
 type IconName = ComponentProps<typeof Ionicons>["name"];
@@ -107,7 +107,46 @@ function LinkRow({
     </Pressable>
   );
 }
-
+function SwitchRow({
+  icon,
+  label,
+  hint,
+  value,
+  onChange,
+  disabled,
+  last,
+}: {
+  icon: IconName;
+  label: string;
+  hint?: string;
+  value: boolean;
+  onChange: (next: boolean) => void;
+  disabled?: boolean;
+  last?: boolean;
+}) {
+  return (
+    <View
+      className={`flex-row items-center py-3.5 ${last ? "" : "border-b"}`}
+      style={{ borderColor: colors.mist }}>
+      <View
+        className="h-10 w-10 items-center justify-center rounded-xl"
+        style={{ backgroundColor: colors.brand }}>
+        <Ionicons name={icon} size={18} color={colors.white} />
+      </View>
+      <View className="ml-3 flex-1">
+        <Text className="text-base font-semibold text-brand-dark">{label}</Text>
+        {!!hint && <Text className="text-xs text-brand-light">{hint}</Text>}
+      </View>
+      <Switch
+        value={value}
+        onValueChange={onChange}
+        disabled={disabled}
+        trackColor={{ false: colors.mistDark, true: colors.brandLight }}
+        thumbColor={value ? colors.brand : colors.white}
+      />
+    </View>
+  );
+}
 function Stat({ value, label }: { value: string; label: string }) {
   return (
     <View className="flex-1 items-center py-1">
@@ -119,11 +158,27 @@ function Stat({ value, label }: { value: string; label: string }) {
 
 // ---------- Screen ----------
 export default function ProfileScreen() {
-  const { user, signOut, replaceToken } = useAuth();
+  const { user, signOut, replaceToken, updateUser } = useAuth();
   const [stats, setStats] = useState<{ total: number; active: number } | null>(
     null,
   );
+  // Offers & announcements (on unless the customer turned it off)
+  const [promos, setPromos] = useState(user?.allowPromotions !== false);
+  const [savingPromos, setSavingPromos] = useState(false);
 
+  const togglePromos = async (next: boolean) => {
+    setPromos(next); // feels instant
+    setSavingPromos(true);
+    try {
+      const res = await updatePreferences(next);
+      updateUser(res.user);
+    } catch (err) {
+      setPromos(!next); // put it back
+      Alert.alert("Couldn't save", getErrorMessage(err));
+    } finally {
+      setSavingPromos(false);
+    }
+  };
   const fullName =
     [user?.firstName, user?.lastName].filter(Boolean).join(" ") ||
     "Your profile";
@@ -278,7 +333,18 @@ export default function ProfileScreen() {
               last
             />
           </Section>
-
+          {/* ---------- Notifications ---------- */}
+          <Section title="Notifications">
+            <SwitchRow
+              icon="megaphone"
+              label="Offers & announcements"
+              hint="Deals and news from us and restaurants"
+              value={promos}
+              onChange={togglePromos}
+              disabled={savingPromos}
+              last
+            />
+          </Section>
           {/* ---------- Quick links ---------- */}
           <Section title="Quick links">
             <LinkRow
@@ -316,6 +382,7 @@ export default function ProfileScreen() {
               label="Privacy policy"
               hint="What we collect and why"
               onPress={() => openInApp(PRIVACY_URL)}
+              last
             />
             {/* <LinkRow
               icon="phone-portrait"

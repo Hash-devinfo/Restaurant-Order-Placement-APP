@@ -5,6 +5,7 @@ import { colors } from "../constants/theme";
 
 /** Same id the backend sends as `channelId` */
 export const ORDERS_CHANNEL = "orders";
+export const ANNOUNCEMENTS_CHANNEL = "announcements";
 
 // Show notifications (with sound) even while the app is open
 Notifications.setNotificationHandler({
@@ -16,15 +17,24 @@ Notifications.setNotificationHandler({
   }),
 });
 
-/** Android: the channel decides sound + vibration (create it before the first notification) */
 export const setupNotificationChannel = async () => {
   if (Platform.OS !== "android") return;
+
   await Notifications.setNotificationChannelAsync(ORDERS_CHANNEL, {
     name: "Orders",
     description: "New orders and order updates",
     importance: Notifications.AndroidImportance.MAX,
     sound: "new_order.wav", // the file from app.json → expo-notifications "sounds"
     vibrationPattern: [0, 400, 200, 400],
+    lightColor: colors.brand,
+    lockscreenVisibility: Notifications.AndroidNotificationVisibility.PUBLIC,
+  });
+
+  await Notifications.setNotificationChannelAsync(ANNOUNCEMENTS_CHANNEL, {
+    name: "Offers & announcements",
+    description: "News and offers from the app and restaurants",
+    importance: Notifications.AndroidImportance.DEFAULT,
+    sound: "default",
     lightColor: colors.brand,
     lockscreenVisibility: Notifications.AndroidNotificationVisibility.PUBLIC,
   });

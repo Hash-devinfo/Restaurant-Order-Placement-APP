@@ -13,6 +13,7 @@ export interface User {
   isActive: boolean;
   profileCompleted: boolean;
   mustChangePassword?: boolean; 
+  allowPromotions?: boolean;
   createdAt: string;
   updatedAt: string;
 }

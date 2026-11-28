@@ -1,10 +1,12 @@
 export interface AppNotification {
   _id: string;
-    type: "order" | "review";
+  type: "order" | "review" | "broadcast";
   title: string;
   body: string;
   orderId?: string;
   orderStatus?: string;
+  restaurantId?: string;
+  broadcastId?: string;
   restaurantName?: string;
   restaurantImage?: string;
   readAt?: string;

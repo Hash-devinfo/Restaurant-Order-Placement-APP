@@ -117,3 +117,11 @@ export const confirmAccountDeletion = async (code: string) => {
   const { data } = await api.post<{ message: string }>("/auth/delete-account/confirm", { code });
   return data;
 };
+
+/** Customer: turn offers & announcements on/off */
+export const updatePreferences = async (allowPromotions: boolean) => {
+  const { data } = await api.patch<{ message: string; user: User }>("/auth/preferences", {
+    allowPromotions,
+  });
+  return data;
+};

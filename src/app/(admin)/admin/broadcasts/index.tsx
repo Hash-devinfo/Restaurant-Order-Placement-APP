@@ -77,7 +77,7 @@ function BroadcastRow({ item }: { item: Broadcast }) {
             {audienceLabel(item)} · {total} people
           </Text>
         </View>
-        {!!item.linkRestaurantId && (
+        {item.linkRestaurantId && (
           <View className="flex-row items-center">
             <Ionicons name="link" size={13} color={colors.brandLight} />
             <Text className="ml-1 text-xs text-brand-light">
