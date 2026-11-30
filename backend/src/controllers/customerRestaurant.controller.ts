@@ -16,7 +16,7 @@ const escapeRegex = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"
 /** Fields customers never need */
 const HIDDEN_FIELDS = "-createdBy -email -isActive";
 /** "Nearest" only shows restaurants within this distance (km) */
-const NEAREST_MAX_KM = Number(process.env.NEAREST_MAX_KM) || 100;
+const NEAREST_MAX_KM = Number(process.env.NEAREST_MAX_KM) || 60;
 /** Restaurant JSON + isOpenNow + isFavorite (for this customer) */
 const toCustomerJSON = (restaurant: RestaurantDoc, favorites?: Set<string>) => ({
   ...restaurant.toJSON(),

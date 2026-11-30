@@ -34,13 +34,12 @@ export const setupNotificationChannel = async () => {
     name: "Offers & announcements",
     description: "News and offers from the app and restaurants",
     importance: Notifications.AndroidImportance.DEFAULT,
-    sound: "default",
     lightColor: colors.brand,
     lockscreenVisibility: Notifications.AndroidNotificationVisibility.PUBLIC,
   });
 };
 
-/** Expo Go can't receive remote push (SDK 53+) — skip there instead of crashing */
+
 const isExpoGo = Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
 
 let currentToken: string | null = null;

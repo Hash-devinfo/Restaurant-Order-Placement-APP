@@ -45,7 +45,7 @@ const greeting = () => {
   return "Good evening";
 };
 
-const NEAREST_KM = 100;
+const NEAREST_KM = 60;
 
 export default function CustomerHome() {
   const { user, signOut } = useAuth();
