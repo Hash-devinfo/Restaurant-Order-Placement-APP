@@ -3,10 +3,6 @@ import { model, Schema, Types, type HydratedDocument } from "mongoose";
 export const ORDER_TYPES = ["dineIn", "takeaway", "delivery"] as const;
 export type OrderType = (typeof ORDER_TYPES)[number];
 
-/**
- * pending → accepted → preparing → ready → (outForDelivery | served) → completed
- * pending → rejected (by the manager) / cancelled (by the customer)
- */
 export const ORDER_STATUSES = [
   "pending",
   "accepted",
@@ -103,6 +99,7 @@ export interface IOrder {
   cancelledBy?: "customer" | "system";
   prepMinutes?: number;
   readyBy?: Date;
+  overdueNotifiedFor?: Date;
 }
 
 export type OrderDoc = HydratedDocument<IOrder>;
@@ -219,6 +216,7 @@ const orderSchema = new Schema<IOrder>(
     cancelledBy: { type: String, enum: ["customer", "system"] },
     prepMinutes: { type: Number, min: 1, max: 180 },
     readyBy: { type: Date },
+    overdueNotifiedFor: { type: Date },
   },
   { timestamps: true },
 );
