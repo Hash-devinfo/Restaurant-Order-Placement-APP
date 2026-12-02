@@ -31,6 +31,8 @@ import {
   nextOrderStatus,
   ORDER_STATUS_INFO,
   ORDER_TYPE_INFO,
+  minutesUntil,
+  showsEta,
   stoppedLabel,
   timeAgo,
 } from "../../../../utils/orderFormat";
@@ -61,6 +63,9 @@ function OrderCard({
   const itemCount = order.items.reduce((s, i) => s + i.quantity, 0);
   const stopped = order.status === "rejected" || order.status === "cancelled";
   const isNew = order.status === "pending";
+  const minsLeft = showsEta(order) && order.readyBy ? minutesUntil(order.readyBy) : null;
+  const overdue = minsLeft !== null && minsLeft < 0;
+  const dueSoon = minsLeft !== null && minsLeft >= 0 && minsLeft <= 5;
 
   return (
     <Pressable
@@ -69,6 +74,7 @@ function OrderCard({
       style={[
         cardShadow,
         isNew && { borderWidth: 2, borderColor: colors.brand },
+        overdue && { borderWidth: 2, borderColor: colors.danger },
       ]}>
       {/* Top row: number + time + total */}
       <View className="flex-row items-start">
@@ -130,6 +136,26 @@ function OrderCard({
             style={{ backgroundColor: colors.mistLight }}>
             <Ionicons name="checkmark-circle" size={12} color={colors.brand} />
             <Text className="ml-1 text-xs font-bold text-brand">Paid</Text>
+          </View>
+        )}
+                {overdue && (
+          <View
+            className="flex-row items-center rounded-full px-2.5 py-1"
+            style={{ backgroundColor: colors.danger }}>
+            <Ionicons name="alarm" size={14} color={colors.white} />
+            <Text className="ml-1 text-sm font-bold text-white">
+              Overdue · {-minsLeft!} min
+            </Text>
+          </View>
+        )}
+        {dueSoon && (
+          <View
+            className="flex-row items-center rounded-full px-2.5 py-1"
+            style={{ backgroundColor: "#fde8e6" }}>
+            <Ionicons name="time" size={14} color={colors.danger} />
+            <Text className="ml-1 text-sm font-bold" style={{ color: colors.danger }}>
+              {minsLeft! <= 1 ? "Due now" : `Due in ${minsLeft} min`}
+            </Text>
           </View>
         )}
       </View>

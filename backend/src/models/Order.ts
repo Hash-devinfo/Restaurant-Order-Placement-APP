@@ -100,6 +100,7 @@ export interface IOrder {
   prepMinutes?: number;
   readyBy?: Date;
   overdueNotifiedFor?: Date;
+  reminderSentFor?: Date;
 }
 
 export type OrderDoc = HydratedDocument<IOrder>;
@@ -216,6 +217,7 @@ const orderSchema = new Schema<IOrder>(
     cancelledBy: { type: String, enum: ["customer", "system"] },
     prepMinutes: { type: Number, min: 1, max: 180 },
     readyBy: { type: Date },
+    reminderSentFor: { type: Date },
     overdueNotifiedFor: { type: Date },
   },
   { timestamps: true },

@@ -309,3 +309,21 @@ export const notifyOrderOverdue = async (order: OrderDoc, minutes: number) => {
     console.error("❌ Overdue notification failed:", (error as Error).message);
   }
 };
+
+/** ⏰ Order is due in a few minutes → remind the manager */
+export const notifyOrderDueSoon = async (order: OrderDoc, minutes: number) => {
+  try {
+    const text = {
+      title: `⏰ Order #${order.orderNumber} is due in ${minutes} min`,
+      body: `Ready by ${order.readyBy ? clock(order.readyBy) : "soon"} · ${order.customerName}. Mark it ready when it's done, or add more time.`,
+    };
+    const managerIds = await managerIdsOf(order);
+    await saveToInbox(managerIds, order, text, order.status);
+    await sendPushToUsers(managerIds, {
+      ...text,
+      data: { type: "manager-order", orderId: String(order._id) },
+    });
+  } catch (error) {
+    console.error("❌ Due-soon notification failed:", (error as Error).message);
+  }
+};
