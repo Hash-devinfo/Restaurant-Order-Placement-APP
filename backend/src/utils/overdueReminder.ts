@@ -2,11 +2,11 @@ import * as Sentry from "@sentry/node";
 import { Order } from "../models/Order.js";
 import { notifyOrderDueSoon, notifyOrderOverdue } from "./orderNotifications.js";
 
-/** 1st reminder: this many minutes BEFORE "ready by" (manager only) */
+
 export const REMIND_BEFORE_MINUTES = 5;
-/** 2nd reminder: this many minutes AFTER "ready by" (manager + customer) */
+
 export const OVERDUE_AFTER_MINUTES = 5;
-/** Ignore orders whose deadline passed longer ago than this (old leftovers) */
+
 const LOOK_BACK_HOURS = 3;
 const CHECK_EVERY_MS = 60 * 1000;
 const IN_KITCHEN = ["accepted", "preparing"] as const;
@@ -16,8 +16,7 @@ const remindDueSoonOrders = async () => {
   const now = new Date();
   const soon = new Date(now.getTime() + REMIND_BEFORE_MINUTES * 60 * 1000);
 
-  // Due within the next 5 min, not reminded yet for this deadline.
-  // prepMinutes > 5: a 5-min order would get the reminder the moment it's accepted.
+  
   const dueSoon = await Order.find({
     status: { $in: IN_KITCHEN },
     readyBy: { $gt: now, $lte: soon },
@@ -30,7 +29,7 @@ const remindDueSoonOrders = async () => {
 
   for (const { _id, readyBy } of dueSoon) {
     if (!readyBy) continue;
-    // Claim it first, so a reminder is never sent twice
+    
     const order = await Order.findOneAndUpdate(
       { _id, readyBy, status: { $in: IN_KITCHEN }, reminderSentFor: { $ne: readyBy } },
       { $set: { reminderSentFor: readyBy } },
@@ -42,7 +41,7 @@ const remindDueSoonOrders = async () => {
   }
 };
 
-/** ⏰ "Overdue" — 5 min past the deadline */
+
 const remindOverdueOrders = async () => {
   const now = Date.now();
   const cutoff = new Date(now - OVERDUE_AFTER_MINUTES * 60 * 1000);
@@ -71,7 +70,6 @@ const remindOverdueOrders = async () => {
   }
 };
 
-/** Runs both checks every minute */
 export const startOverdueReminder = () => {
   const run = async () => {
     try {

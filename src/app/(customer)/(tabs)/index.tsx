@@ -33,7 +33,7 @@ import AssistantSheet from "@/components/customer/AssistantSheet";
 type IconName = ComponentProps<typeof Ionicons>["name"];
 
 const SERVICES: { key: ServiceKey; label: string; icon: IconName }[] = [
-  { key: "dineIn", label: "Dine-in", icon: "restaurant" },
+  // { key: "dineIn", label: "Dine-in", icon: "restaurant" },
   { key: "takeaway", label: "Takeaway", icon: "bag-handle" },
   { key: "delivery", label: "Delivery", icon: "bicycle" },
 ];
@@ -240,7 +240,7 @@ export default function CustomerHome() {
           )}
         </View>
 
-        <View className="mt-4 flex-row justify-between">
+        <View className="mt-4 flex-row gap-4">
           <Pressable
             onPress={() => setService(null)}
             className="rounded-full px-4 py-2"

@@ -12,7 +12,7 @@ export const ORDER_TYPE_INFO: Record<
   takeaway: { label: "Takeaway", icon: "bag-handle" },
   delivery: { label: "Delivery", icon: "bicycle" },
 };
-
+export const ORDERABLE_TYPES: OrderType[] = ["takeaway", "delivery"];
 export const ORDER_STATUS_INFO: Record<
   OrderStatus,
   { label: string; icon: IconName }

@@ -41,7 +41,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How do I pay?",
-    a: "Pay cash when your order arrives, when you pick it up, or at the restaurant for dine-in.",
+    a: "Pay cash when your order arrives, when you pick it up.",
   },
   {
     q: "How do I rate an order?",
@@ -95,7 +95,9 @@ function FaqItem({ q, a, last }: { q: string; a: string; last?: boolean }) {
         />
       </View>
       {open && (
-        <Text className="mt-2 text-sm leading-5" style={{ color: colors.textMuted }}>
+        <Text
+          className="mt-2 text-sm leading-5"
+          style={{ color: colors.textMuted }}>
           {a}
         </Text>
       )}
@@ -173,7 +175,11 @@ export default function HelpScreen() {
               They can change or cancel it fastest.
             </Text>
           </View>
-          <Ionicons name="chevron-forward" size={18} color={colors.brandLight} />
+          <Ionicons
+            name="chevron-forward"
+            size={18}
+            color={colors.brandLight}
+          />
         </Pressable>
 
         {/* Contact us */}
@@ -207,7 +213,9 @@ export default function HelpScreen() {
         <Text className="mb-2 ml-1 text-xs font-bold uppercase tracking-wide text-brand-light">
           Common questions
         </Text>
-        <View className="mb-4 rounded-3xl bg-white px-4 py-1" style={cardShadow}>
+        <View
+          className="mb-4 rounded-3xl bg-white px-4 py-1"
+          style={cardShadow}>
           {FAQS.map((f, i) => (
             <FaqItem key={f.q} q={f.q} a={f.a} last={i === FAQS.length - 1} />
           ))}

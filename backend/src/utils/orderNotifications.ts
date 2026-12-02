@@ -282,7 +282,7 @@ export const notifyCustomerOfDelay = async (order: OrderDoc) => {
   });
 };
 
-/** ⏰ Still not ready a few minutes after "ready by" → remind the manager, reassure the customer */
+
 export const notifyOrderOverdue = async (order: OrderDoc, minutes: number) => {
   try {
     const managerText = {

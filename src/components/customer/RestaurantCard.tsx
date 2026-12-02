@@ -14,7 +14,7 @@ import { backAtTime } from "../../utils/restaurantStatus";
 type IconName = ComponentProps<typeof Ionicons>["name"];
 
 const SERVICES: { key: ServiceKey; label: string; icon: IconName }[] = [
-  { key: "dineIn", label: "Dine-in", icon: "restaurant" },
+  // { key: "dineIn", label: "Dine-in", icon: "restaurant" },
   { key: "takeaway", label: "Takeaway", icon: "bag-handle" },
   { key: "delivery", label: "Delivery", icon: "bicycle" },
 ];

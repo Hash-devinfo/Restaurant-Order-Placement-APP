@@ -80,7 +80,7 @@ const formatTime = (time: string) => {
 const money = (n: number) => `Rs ${n.toLocaleString("en-PK")}`;
 
 const SERVICES: { key: ServiceKey; label: string; icon: IconName }[] = [
-  { key: "dineIn", label: "Dine-in", icon: "restaurant" },
+  // { key: "dineIn", label: "Dine-in", icon: "restaurant" },
   { key: "takeaway", label: "Takeaway", icon: "bag-handle" },
   { key: "delivery", label: "Delivery", icon: "bicycle" },
 ];
@@ -250,12 +250,12 @@ function InfoSheet({
       label: "Tax at checkout",
       value: `${r.taxRate}%`,
     });
-  if (r.services.dineIn)
-    stats.push({
-      icon: "people",
-      label: "Dine-in seats",
-      value: String(r.seatingCapacity),
-    });
+  // if (r.services.dineIn)
+  //   stats.push({
+  //     icon: "people",
+  //     label: "Dine-in seats",
+  //     value: String(r.seatingCapacity),
+  //   });
 
   return (
     <Modal

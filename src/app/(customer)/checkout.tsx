@@ -36,7 +36,7 @@ import { ADDRESS_LABEL_INFO, addressTitle } from "../../utils/addressFormat";
 import { deliveryFeeFor } from "../../utils/deliveryFee";
 import { distanceKm, formatKm } from "../../utils/geo";
 import { money } from "../../utils/menuFormat";
-import { ORDER_TYPE_INFO } from "../../utils/orderFormat";
+import { ORDER_TYPE_INFO,ORDERABLE_TYPES } from "../../utils/orderFormat";
 
 const PK_PHONE = /^03\d{9}$/;
 const TYPE_HINT: Record<OrderType, string> = {
@@ -123,7 +123,7 @@ export default function CheckoutScreen() {
   const { user } = useAuth();
   const { restaurant, lines, subtotal, clear } = useCart();
 
-  const available = (Object.keys(ORDER_TYPE_INFO) as OrderType[]).filter(
+   const available = ORDERABLE_TYPES.filter(
     (t) => restaurant?.services[t],
   );
   const [type, setType] = useState<OrderType>(available[0] ?? "takeaway");
@@ -349,7 +349,7 @@ export default function CheckoutScreen() {
         ...(pin && { location: pin }),
       };
     }
-    if (type === "dineIn") input.dineIn = { partySize };
+    // if (type === "dineIn") input.dineIn = { partySize };
 
     setPlacing(true);
     try {
@@ -425,7 +425,7 @@ export default function CheckoutScreen() {
           keyboardShouldPersistTaps="handled">
           <Card title="How do you want it?" icon="options">
             <View className="flex-row gap-2">
-              {(Object.keys(ORDER_TYPE_INFO) as OrderType[]).map((t) => {
+              {ORDERABLE_TYPES.map((t) => {
                 const offered = !!restaurant.services[t];
                 const selected = t === type;
                 return (
