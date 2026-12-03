@@ -99,7 +99,7 @@ const timeLeftText = (r: CustomerRestaurant) => {
   const nowMin = now.getHours() * 60 + now.getMinutes();
   const open = toMin(today.open);
   let close = toMin(today.close);
-  if (close <= open) close += 24 * 60; // closes after midnight
+  if (close <= open) close += 24 * 60; 
 
   const format = (mins: number) => {
     const h = Math.floor(mins / 60);
