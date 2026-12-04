@@ -91,11 +91,11 @@ The app switches its whole interface by role after login. Each role gets its own
 
 ## 📸 Screenshots
 
-> Add your screenshots to `docs/screenshots/` and update the paths below.
+
 
 | Customer Home | Restaurant | Live Order | AI Assistant |
 |:---:|:---:|:---:|:---:|
-| <img src="assets/screenshots/home.png" width="200"/> | <img src="assets/screenshots/restaurant.png" width="200"/> | <img src="assets/screenshots/order.png" width="200"/> | <img src="assets/screenshots/assistant.png" width="200"/> |
+| <img src="assets/screenshorts/home.png" width="200"/> | <img src="assets/screenshots/restaurant.png" width="200"/> | <img src="assets/screenshots/order.png" width="200"/> | <img src="assets/screenshots/assistant.png" width="200"/> |
 
 | Manager Orders | Menu Editor | Admin Dashboard | Broadcasts |
 |:---:|:---:|:---:|:---:|
