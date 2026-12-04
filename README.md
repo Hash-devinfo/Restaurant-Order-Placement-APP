@@ -95,11 +95,11 @@ The app switches its whole interface by role after login. Each role gets its own
 
 | Customer Home | Restaurant | Live Order | AI Assistant |
 |:---:|:---:|:---:|:---:|
-| <img src="assets/screenshorts/home.png" width="200"/> | <img src="assets/screenshots/restaurant.png" width="200"/> | <img src="assets/screenshots/order.png" width="200"/> | <img src="assets/screenshots/assistant.png" width="200"/> |
+| <img src="assets/screenshorts/home.png" width="200"/> | <img src="assets/screenshorts/restaurant.png" width="200"/> | <img src="assets/screenshorts/order.png" width="200"/> | <img src="assets/screenshorts/assistant.png" width="200"/> |
 
 | Manager Orders | Menu Editor | Admin Dashboard | Broadcasts |
 |:---:|:---:|:---:|:---:|
-| <img src="assets/screenshots/manager-orders.png" width="200"/> | <img src="assets/screenshots/menu.png" width="200"/> | <img src="assets/screenshots/admin.png" width="200"/> | <img src="assets/screenshots/broadcast.png" width="200"/> |
+| <img src="assets/screenshorts/manager-orders.png" width="200"/> | <img src="assets/screenshorts/menu.png" width="200"/> | <img src="assets/screenshorts/admin.png" width="200"/> | <img src="assets/screenshorts/broadcast.png" width="200"/> |
 
 ---
 
