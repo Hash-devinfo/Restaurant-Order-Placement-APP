@@ -345,8 +345,8 @@ node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 **Muhammad Hashir (HASH)**
 React Native & MERN Stack Developer · Islamabad, Pakistan
 
-[![GitHub](https://img.shields.io/badge/GitHub-your--username-181717?logo=github)](https://github.com/<your-username>)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?logo=linkedin)](https://linkedin.com/in/<your-profile>)
+[![GitHub](https://img.shields.io/badge/GitHub-your--username-181717?logo=github)](https:/github.com/Hash-devinfo)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?logo=linkedin)](https://linkedin.com/in/https://www.linkedin.com/in/hash-dev/)
 [![Email](https://img.shields.io/badge/Email-hashdev.info%40gmail.com-D14836?logo=gmail&logoColor=white)](mailto:hashdev.info@gmail.com)
 
 ---
